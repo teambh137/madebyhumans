@@ -1,121 +1,152 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>made by humans — this domain is available</title>
-<meta name="description" content="The domain madebyhumans.com is available. Inquiries: tanja@madebyhumans.net">
+<title>madebyhumans.com — Available for Acquisition</title>
+<meta name="description" content="MadeByHumans.com is available for acquisition after more than two decades under the same ownership.">
 <meta name="robots" content="index,follow">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
 <style>
-  :root{
-    --paper:#F5F4F0;
-    --ink:#1D2433;
-    --ink-blue:#27425F;
-    --faded:#9B998F;
-    --rule:#CDCBC2;
+  :root {
+    --background: #F1F4F7;
+    --navy: #182435;
+    --secondary: #526071;
+    --muted: #64748B;
   }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html,body{height:100%}
-  body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:"EB Garamond",Georgia,serif;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:2rem 1.5rem;
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
   }
-  main{
-    max-width:60rem;
-    width:100%;
-    text-align:center;
-    animation:settle 1.4s ease-out both;
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--background);
+    color: var(--navy);
+    font-family: "Outfit", sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    -webkit-font-smoothing: antialiased;
   }
-  @keyframes settle{
-    from{opacity:0;transform:translateY(6px)}
-    to{opacity:1;transform:none}
+
+  main {
+    width: 100%;
+    max-width: 1100px;
+    text-align: center;
   }
-  @media (prefers-reduced-motion:reduce){
-    main{animation:none}
+
+  h1 {
+    font-size: clamp(1.9rem, 7.5vw, 6rem);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+    margin-bottom: 2rem;
   }
-  .rule{
-    width:5.5rem;
-    height:1px;
-    background:var(--rule);
-    border:none;
-    margin:0 auto;
+
+  .statement {
+    max-width: 580px;
+    margin: 0 auto 3rem;
+    font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--secondary);
   }
-  h1{
-    font-size:clamp(3.6rem,11vw,7.5rem);
-    font-weight:500;
-    letter-spacing:-0.015em;
-    line-height:1.05;
-    margin:3rem 0 0.5rem;
+
+  .primary-link {
+    display: inline-block;
+    padding: 17px 32px;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-weight: 400;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.2s ease;
   }
-  .mark{
-    display:block;
-    color:var(--ink-blue);
-    font-size:3rem;
-    line-height:1;
-    margin:2.2rem auto 2.4rem;
+
+  .primary-link:hover {
+    background: #35485E;
   }
-  .statement{
-    font-size:clamp(1.7rem,3.5vw,2.4rem);
-    font-style:italic;
-    color:var(--ink);
-    margin-bottom:3.5rem;
+
+  .marketplaces {
+    margin-top: 1.6rem;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--muted);
+    line-height: 1.8;
   }
-  .statement a{
-    color:var(--ink-blue);
-    text-decoration:none;
-    border-bottom:1px solid var(--rule);
-    transition:border-color .2s ease;
+
+  .marketplaces a {
+    color: var(--navy);
+    text-decoration: none;
+    border-bottom: 1px solid #A8B4C2;
+    padding-bottom: 2px;
+    transition: border-color 0.2s ease;
   }
-  .statement a:hover{border-color:var(--ink-blue)}
-  .statement a:focus-visible{outline:2px solid var(--ink-blue);outline-offset:3px}
-  .contact{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;
-    font-size:1.5rem;
-    letter-spacing:0.02em;
+
+  .marketplaces a:hover {
+    border-color: var(--navy);
   }
-  .contact .label{
-    display:block;
-    color:var(--faded);
-    text-transform:uppercase;
-    letter-spacing:0.18em;
-    font-size:1.05rem;
-    margin-bottom:1rem;
+
+  .separator {
+    margin: 0 0.5rem;
   }
-  .contact a{
-    color:var(--ink-blue);
-    text-decoration:none;
-    border-bottom:1px solid var(--rule);
-    padding-bottom:2px;
-    transition:border-color .2s ease;
+
+  a:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 5px;
   }
-  .contact a:hover{border-color:var(--ink-blue)}
-  .contact a:focus-visible{
-    outline:2px solid var(--ink-blue);
-    outline-offset:3px;
-    border-bottom-color:transparent;
+
+  @media (max-width: 480px) {
+    h1 {
+      margin-bottom: 1.5rem;
+    }
+
+    .statement {
+      margin-bottom: 2.2rem;
+    }
   }
 </style>
 </head>
+
 <body>
 <main>
-  <hr class="rule" aria-hidden="true">
-  <h1>made by humans</h1>
-  <span class="mark" aria-hidden="true">*</span>
-  <p class="statement">We now make candles under a new name &mdash; <a href="https://lightcodesstudio.ca" rel="noopener">Light Codes Studio</a>.</p>
-  <p class="contact">
-    <span class="label">For more information contact:</span>
-    <a href="mailto:tanja@madebyhumans.net">tanja@madebyhumans.net</a>
+
+  <h1>madebyhumans.com</h1>
+
+  <p class="statement">
+    Available for acquisition after more than
+    two decades under the same ownership.
   </p>
+
+  <a class="primary-link"
+     href="https://sedo.com/search/details/?domain=madebyhumans.com"
+     target="_blank"
+     rel="noopener noreferrer">
+    Make an offer via Sedo
+  </a>
+
+  <p class="marketplaces">
+    Also listed on
+    <a href="https://www.atom.com/name/MadeByHumans"
+       target="_blank"
+       rel="noopener noreferrer">Atom.com</a>
+    <span class="separator">·</span>
+    <a href="https://saw.com/"
+       target="_blank"
+       rel="noopener noreferrer">Saw.com</a>
+  </p>
+
 </main>
 </body>
 </html>
