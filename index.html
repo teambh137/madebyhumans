@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,39 +7,37 @@
 <meta name="description" content="MadeByHumans.com is available for acquisition after more than two decades under the same ownership.">
 <meta name="robots" content="index,follow">
 
-<!-- Google Analytics consent configuration -->
+<!-- Google Analytics: cookieless measurement -->
 <script>
   const measurementId = 'G-03B9Z8P9JN';
 
   window.dataLayer = window.dataLayer || [];
 
   function gtag() {
-    dataLayer.push(arguments);
+    window.dataLayer.push(arguments);
   }
 
-  gtag('consent', 'default', {
-    'analytics_storage': 'denied',
-    'ad_storage': 'denied',
-    'ad_user_data': 'denied',
-    'ad_personalization': 'denied'
-  });
-
   let analyticsStarted = false;
+  let previouslyDeclined = false;
 
-  function startAnalytics() {
-    if (analyticsStarted) return;
+  try {
+    previouslyDeclined =
+      localStorage.getItem('mbh_analytics_consent') === 'declined';
+  } catch (error) {}
 
-    analyticsStarted = true;
-
-    gtag('consent', 'update', {
-      'analytics_storage': 'granted'
+  if (!previouslyDeclined) {
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
     });
 
     gtag('js', new Date());
 
     gtag('config', measurementId, {
-      'allow_google_signals': false,
-      'allow_ad_personalization_signals': false
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
     });
 
     const script = document.createElement('script');
@@ -50,24 +47,7 @@
       measurementId;
 
     document.head.appendChild(script);
-  }
-
-  function getConsent() {
-    try {
-      return localStorage.getItem('mbh_analytics_consent');
-    } catch (error) {
-      return null;
-    }
-  }
-
-  function saveConsent(value) {
-    try {
-      localStorage.setItem('mbh_analytics_consent', value);
-    } catch (error) {}
-  }
-
-  if (getConsent() === 'accepted') {
-    startAnalytics();
+    analyticsStarted = true;
   }
 </script>
 
@@ -185,70 +165,9 @@
     line-height: 1.6;
   }
 
-  a:focus-visible,
-  button:focus-visible {
+  a:focus-visible {
     outline: 2px solid var(--navy);
     outline-offset: 5px;
-  }
-
-  /* Analytics consent notice */
-
-  .consent-banner {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;
-    padding: 18px 24px;
-    background: #FFFFFF;
-    border-top: 1px solid #D5DCE4;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-  }
-
-  .consent-banner[hidden] {
-    display: none;
-  }
-
-  .consent-banner p {
-    font-size: 0.85rem;
-    line-height: 1.5;
-    color: var(--secondary);
-  }
-
-  .consent-banner a {
-    color: var(--navy);
-  }
-
-  .consent-actions {
-    display: flex;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-
-  .consent-button {
-    font-family: inherit;
-    font-size: 0.85rem;
-    padding: 10px 18px;
-    background: var(--navy);
-    color: white;
-    border: 1px solid var(--navy);
-    cursor: pointer;
-  }
-
-  .privacy-settings {
-    position: fixed;
-    bottom: 12px;
-    right: 16px;
-    background: none;
-    border: none;
-    color: var(--secondary);
-    font-family: inherit;
-    font-size: 0.75rem;
-    text-decoration: underline;
-    cursor: pointer;
   }
 
   @media (max-width: 480px) {
@@ -276,21 +195,6 @@
 
     .offer-note {
       margin-top: 1.2rem;
-    }
-
-    .consent-banner {
-      flex-direction: column;
-      align-items: stretch;
-      padding: 14px 18px;
-      gap: 12px;
-    }
-
-    .consent-actions {
-      justify-content: center;
-    }
-
-    .consent-button {
-      flex: 1;
     }
   }
 </style>
@@ -339,11 +243,11 @@
 
 </main>
 
-
 <script>
   document.querySelectorAll('.offer-link').forEach(function (link) {
     link.addEventListener('click', function () {
-      if (!analyticsStarted || window['ga-disable-' + measurementId]) {
+      if (!analyticsStarted ||
+          window['ga-disable-' + measurementId]) {
         return;
       }
 
@@ -357,6 +261,6 @@
     });
   });
 </script>
-  
+
 </body>
 </html>
